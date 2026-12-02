@@ -5,11 +5,13 @@ import com.xxsx.earth.lore.api.StudyResult;
 import com.xxsx.earth.lore.condition.Conditions;
 import com.xxsx.earth.lore.core.Allocation;
 import com.xxsx.earth.lore.core.FailCodes;
+import com.xxsx.earth.lore.core.LiteratureRules;
 import com.xxsx.earth.lore.core.StudyMath;
 import com.xxsx.earth.lore.data.CarrierFormRegistry;
 import com.xxsx.earth.lore.data.ItemReq;
 import com.xxsx.earth.lore.data.LoreCondition;
 import com.xxsx.earth.lore.data.LoreIngredient;
+import com.xxsx.earth.lore.data.KnowledgeNode;
 import com.xxsx.earth.lore.data.LoreText;
 import com.xxsx.earth.lore.data.ResearchCost;
 import com.xxsx.earth.lore.graph.LoreGraph;
@@ -301,6 +303,10 @@ public class ResearchTableBlockEntity extends BaseContainerBlockEntity implement
         if (written.isEmpty()) {
             return FailCodes.CARRIER_INVALID;
         }
+        String resolvedForm = LiteratureItem.formOf(written.get());
+        if (carrierInvalidForNode(node.data(), resolvedForm)) {
+            return FailCodes.CARRIER_INVALID;
+        }
         consumed.clear();
         consumed.add(carrier.split(1));
         for (int r = 0; r < take.length; r++) {
@@ -319,6 +325,11 @@ public class ResearchTableBlockEntity extends BaseContainerBlockEntity implement
         target = node.id();
         total = clampTicks(StudyMath.tableTicks(cost.ticks(), LoreConfig.researchSpeed()));
         return null;
+    }
+
+    static boolean carrierInvalidForNode(KnowledgeNode node, String resolvedForm) {
+        return LiteratureRules.carrierInvalidForNode(
+                node.literature(), resolvedForm, !node.research().items().isEmpty(), node.research().ticks());
     }
 
     private String startCopy() {

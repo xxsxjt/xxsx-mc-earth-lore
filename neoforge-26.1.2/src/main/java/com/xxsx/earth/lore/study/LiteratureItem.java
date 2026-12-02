@@ -63,6 +63,10 @@ public class LiteratureItem extends Item {
     }
 
     /** Written notes for one node in the form blank notes take for it (teaching, creative tab, tests). */
+    public static boolean allowsNotes(KnowledgeNode node) {
+        return node != null && node.literature().contains("notes");
+    }
+
     public static ItemStack notesFor(Identifier node, Identifier discipline) {
         Item item = CarrierFormRegistry.resolve(LoreContent.BLANK_NOTES.get(), discipline, List.of(node))
                 .orElse(LoreContent.RESEARCH_NOTES.get());
@@ -74,6 +78,7 @@ public class LiteratureItem extends Item {
     /** Creative tab: notes for every non-root node in the synced registry. */
     public static void creativeNotes(HolderLookup.Provider holders, Consumer<ItemStack> output) {
         holders.lookup(LoreRegistries.KNOWLEDGE_NODE).ifPresent(lookup -> lookup.listElements()
+                .filter(holder -> allowsNotes(holder.value()))
                 .filter(holder -> holder.value().discipline().isPresent() && !"root".equals(holder.value().gate().orElse("")))
                 .sorted(Comparator.comparing((Holder.Reference<KnowledgeNode> holder) -> holder.value().discipline().get().toString())
                         .thenComparingInt(holder -> holder.value().tier().orElse(0))

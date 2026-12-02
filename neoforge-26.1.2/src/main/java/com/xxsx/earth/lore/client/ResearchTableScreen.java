@@ -2,6 +2,7 @@ package com.xxsx.earth.lore.client;
 
 import org.anti_ad.mc.ipn.api.IPNPlayerSideOnly;
 
+import com.xxsx.earth.lore.core.LiteratureRules;
 import com.xxsx.earth.lore.data.Discipline;
 import com.xxsx.earth.lore.data.ItemReq;
 import com.xxsx.earth.lore.data.LoreCondition;
@@ -205,7 +206,12 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             cachedVersion = version;
             List<LoreGraph.Node> out = new ArrayList<>();
             for (LoreGraph.Node node : graph.nodes()) {
-                if (!ClientKnowledge.knowsSelf(node.id()) && ClientKnowledge.prerequisitesMet(node, null)) {
+                if (LiteratureRules.researchCandidate(
+                        node.data().literature(),
+                        !node.data().research().items().isEmpty(),
+                        node.data().research().ticks())
+                        && !ClientKnowledge.knowsSelf(node.id())
+                        && ClientKnowledge.prerequisitesMet(node, null)) {
                     out.add(node);
                 }
             }
