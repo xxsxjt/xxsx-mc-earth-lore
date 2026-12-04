@@ -1,10 +1,12 @@
 package com.xxsx.earth.lore.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.xxsx.earth.lore.core.GateInspectMath;
 import com.xxsx.earth.lore.data.LoreText;
 import com.xxsx.earth.lore.graph.LoreGraph;
 import com.xxsx.earth.lore.registry.LoreContent;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -52,14 +54,9 @@ public final class ClientKnowledgeInspect {
             return Optional.empty();
         }
         LoreGraph graph = ClientKnowledge.graph();
-        LoreGraph.Gates gates = ClientKnowledge.gates(stack);
-        if (!gates.isEmpty()) {
-            for (LoreGraph.Node node : gates.nodes()) {
-                if (!ClientKnowledge.knows(node.id())) {
-                    return Optional.of(node);
-                }
-            }
-            return Optional.of(gates.nodes().get(0));
+        Optional<LoreGraph.Node> gated = selectPrimaryNode(ClientKnowledge.gates(stack), ClientKnowledge::knows);
+        if (gated.isPresent()) {
+            return gated;
         }
         LoreText text = stack.get(LoreContent.LORE_TEXT.get());
         if (text != null) {
@@ -80,6 +77,18 @@ public final class ClientKnowledgeInspect {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Picks the primary gate node to inspect for an item, prioritizing the first unknown node.
+     * Safely returns {@link Optional#empty()} when {@code gates} is only locked by rejected nodes
+     * ({@code lockedByRejected == true} and {@code nodes().isEmpty()}).
+     */
+    static Optional<LoreGraph.Node> selectPrimaryNode(LoreGraph.Gates gates, Predicate<Identifier> knows) {
+        if (gates == null) {
+            return Optional.empty();
+        }
+        return GateInspectMath.selectPrimaryNode(gates.nodes(), node -> knows.test(node.id()));
     }
 
     private static ItemStack hoveredStack(Screen screen) {

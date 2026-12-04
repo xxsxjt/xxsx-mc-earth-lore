@@ -105,6 +105,11 @@ final class ClientTooltips {
         }
         GateResult result = ClientKnowledge.check(gates);
         if (!Minecraft.getInstance().hasShiftDown()) {
+            if (allNodes.isEmpty() && gates.lockedByRejected()) {
+                out.add(Component.translatable("tooltip.earth_lore.gate.rejected").withStyle(ChatFormatting.RED));
+                out.add(Component.translatable("tooltip.earth_lore.gate.hint").withStyle(ChatFormatting.DARK_GRAY));
+                return;
+            }
             if (result.locked() || !missingNodes.isEmpty()) {
                 MutableComponent missingNames = Component.empty();
                 int limit = Math.min(2, missingNodes.size());
