@@ -1,32 +1,35 @@
-# 地球：学识 / Earth: Lore (`earth_lore`)
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-地球系列的公共学识框架模组（对应全系列规划 10 册 `10-lore-framework.md`）。
+# Earth: Lore (`earth_lore`)
 
-本模组提供研究台、文献（空白笔记、研究笔记、典籍）、玩家与队伍知识存档、配方/机器/能力门禁 API、学识树界面、JEI 门禁装饰与旧进度迁移接口。本模组自身只内置 14 门学科的元数据定义（`GEO` / `CHE` / `MAT` / `ENG` / `AGR` / `BIO` / `MED` / `PHY` / `CMP` / `AST` / `FUT` / `XUA` / `MAG` / `THE`），不包含具体学科的知识节点；知识节点由各学科模组以数据包注册表形式提供。
+Shared **knowledge-gating and research framework** for the Earth series (corresponding to design volume `10-lore-framework.md`).
 
-## 版本与环境
+Provides research desks, literature items (blank notes, research notes, tomes), player/team knowledge persistence, recipe/machine/capability gating APIs, knowledge tree UI, JEI gating overlays, and legacy migration hooks. Built-in metadata defines 14 disciplines (`GEO` / `CHE` / `MAT` / `ENG` / `AGR` / `BIO` / `MED` / `PHY` / `CMP` / `AST` / `FUT` / `XUA` / `MAG` / `THE`); concrete knowledge nodes are contributed via datapack registries by each discipline mod.
 
-- **Minecraft**：`26.1.2`
-- **NeoForge**：`26.1.2.124`
-- **Java**：`25`
-- **Mod ID**：`earth_lore`
-- **当前版本**：`0.1.0`
-- **可选联动**：
-  - `ftbteams`（`[26.1.2.1,)`，双端可选）：当 `knowledge_scope = team` 且 `team_source = auto/ftb_teams` 时共享 FTB Teams 队伍知识。
-  - `jei`（`[29.53.0.112,)`，客户端可选）：为六类原版配方显示学识门禁锁标与品质上限提示，并为受门禁物品生成说明页。
+## Environment & Optional Integrations
 
-## 目录结构
+- **Minecraft**: `26.1.2` | **NeoForge**: `26.1.2.124` | **Java**: `25` | **Mod ID**: `earth_lore` | **Version**: `0.1.0`
+- **FTB Teams** (`[26.1.2.1,)`, optional): Shared team knowledge when `knowledge_scope = team`.
+- **JEI** (`[29.53.0.112,)`, client optional): Displays knowledge lock badges, quality caps, and gated-item info pages.
 
-- `common/`：纯 Java 核心算法与校验器（DAG 拓扑校验、可达性检查、软硬门禁与品质上限计算、研究材料原子分配、载体外形匹配、传授表合并、迁移账本）及 JUnit 5 单元测试。
-- `neoforge-26.1.2/`：NeoForge 26.1.2 模组工程（数据包注册表、方块与物品、服务端/客户端网络、Mixin 门禁、GUI 屏幕、JEI 插件与 23 项 GameTest）。
+## Project Layout
 
-## 构建命令
+- `common/`: Pure Java core algorithms & validators (DAG topology, reachability, soft/hard gates, quality caps, atomic research allocation, migration ledger) with JUnit 5 tests.
+- `neoforge-26.1.2/`: NeoForge 26.1.2 mod module (datapack registries, blocks/items, networking, Mixin gates, GUI screens, JEI plugin, and 23 GameTests).
 
-在 `neoforge-26.1.2/` 目录下执行：
+## Build
 
 ```powershell
+cd neoforge-26.1.2
 .\gradlew.bat build --console=plain
 ```
 
-产物路径：`neoforge-26.1.2/build/libs/earth-lore-neoforge-26.1.2-0.1.0.jar`。
-验收记录见 [ACCEPTANCE.md](ACCEPTANCE.md)。
+Artifact: `neoforge-26.1.2/build/libs/earth-lore-neoforge-26.1.2-0.1.0.jar`. See [ACCEPTANCE.md](ACCEPTANCE.md).
+
+## Governance & Compliance
+
+- [NOTICE.md](./NOTICE.md) — Original authorship, public API/format references & non-affiliation notice
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Contribution & bilingual documentation guidelines
+- [SECURITY.md](./SECURITY.md) — Security policy & issue reporting
+- [CHANGELOG.md](./CHANGELOG.md) — Version history
+- [LICENSE](./LICENSE) — GNU AGPLv3
