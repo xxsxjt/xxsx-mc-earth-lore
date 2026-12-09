@@ -244,5 +244,13 @@
   "tooltip.earth_lore.inspect.holding": "长按 [%s] 查看：%s",
   "tooltip.earth_lore.gate.summary_locked": "[知识受限] 需掌握：%s（已学 %s/%s）",
   "tooltip.earth_lore.gate.summary_known": "[知识已掌握] %s（%s/%s）",
-  "screen.earth_lore.tree.focus_banner": "溯源定位：%s"
+  "screen.earth_lore.tree.focus_banner": "溯源定位：%s",
+  "advancement.earth_lore.root.title": "学者研究桌",
+  "advancement.earth_lore.root.desc": "建造一座研究桌，解锁全系列 210 个知识节点图谱。",
+  "advancement.earth_lore.research_notes.title": "田野研究手稿",
+  "advancement.earth_lore.research_notes.desc": "起草你的第一份学科研究手稿。",
+  "advancement.earth_lore.treatise.title": "学科专著",
+  "advancement.earth_lore.treatise.desc": "装订一部系统化的学科专著。",
+  "advancement.earth_lore.omniscience_codex.title": "万象全知法典",
+  "advancement.earth_lore.omniscience_codex.desc": "获取贯通全学科体系的万象全知法典。"
 }

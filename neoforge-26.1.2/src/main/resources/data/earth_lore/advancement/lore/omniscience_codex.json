@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_lore:omniscience_codex"
+    },
+    "title": {
+      "translate": "advancement.earth_lore.omniscience_codex.title"
+    },
+    "description": {
+      "translate": "advancement.earth_lore.omniscience_codex.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_lore:omniscience_codex"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_lore:lore/treatise"
+}

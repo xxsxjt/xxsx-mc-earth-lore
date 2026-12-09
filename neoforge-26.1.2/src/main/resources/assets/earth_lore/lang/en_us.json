@@ -244,5 +244,13 @@
   "tooltip.earth_lore.inspect.holding": "Hold [%s] -> %s",
   "tooltip.earth_lore.gate.summary_locked": "[Knowledge Locked] Needs: %s (Learned %s/%s)",
   "tooltip.earth_lore.gate.summary_known": "[Knowledge Mastered] %s (%s/%s)",
-  "screen.earth_lore.tree.focus_banner": "Focused: %s"
+  "screen.earth_lore.tree.focus_banner": "Focused: %s",
+  "advancement.earth_lore.root.title": "The Scholar's Desk",
+  "advancement.earth_lore.root.desc": "Build a Research Table to unlock the 210-node Earth Lore tree.",
+  "advancement.earth_lore.research_notes.title": "Field Research Notes",
+  "advancement.earth_lore.research_notes.desc": "Draft your first Research Notes.",
+  "advancement.earth_lore.treatise.title": "Academic Treatise",
+  "advancement.earth_lore.treatise.desc": "Bind a complete Treatise of disciplinary mastery.",
+  "advancement.earth_lore.omniscience_codex.title": "Codex of Omniscience",
+  "advancement.earth_lore.omniscience_codex.desc": "Obtain the Omniscience Codex uniting every discipline."
 }

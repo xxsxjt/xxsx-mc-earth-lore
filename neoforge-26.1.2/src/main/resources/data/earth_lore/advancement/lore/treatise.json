@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_lore:treatise"
+    },
+    "title": {
+      "translate": "advancement.earth_lore.treatise.title"
+    },
+    "description": {
+      "translate": "advancement.earth_lore.treatise.desc"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_lore:treatise"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_lore:lore/research_notes"
+}

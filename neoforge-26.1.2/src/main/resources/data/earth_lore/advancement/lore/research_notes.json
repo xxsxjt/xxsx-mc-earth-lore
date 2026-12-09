@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "earth_lore:research_notes"
+    },
+    "title": {
+      "translate": "advancement.earth_lore.research_notes.title"
+    },
+    "description": {
+      "translate": "advancement.earth_lore.research_notes.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "earth_lore:research_notes"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "earth_lore:lore/root"
+}
