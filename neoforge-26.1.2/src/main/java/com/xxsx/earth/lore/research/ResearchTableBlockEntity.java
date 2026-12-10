@@ -118,6 +118,30 @@ public class ResearchTableBlockEntity extends BaseContainerBlockEntity implement
     private static final int[] SLOTS_INPUT = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
     private NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+
+    public ItemStack getDisplayItem() {
+        for (ItemStack s : items) {
+            if (!s.isEmpty()) return s;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    public void syncToClient() {
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
     private UUID owner;
     private String ownerName = "";
     private int mode = MODE_RESEARCH;

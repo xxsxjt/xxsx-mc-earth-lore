@@ -1,5 +1,6 @@
 package com.xxsx.earth.lore.client;
 
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.xxsx.earth.lore.EarthLore;
 import com.xxsx.earth.lore.network.LorePayloads;
@@ -40,6 +41,8 @@ public final class ClientLore {
             event.register(LorePayloads.SyncDelta.TYPE, ClientKnowledge::onDelta);
             event.register(LorePayloads.StudyState.TYPE, ClientKnowledge::onStudyState);
         });
+        modBus.addListener(EntityRenderersEvent.RegisterRenderers.class,
+                event -> event.registerBlockEntityRenderer(LoreContent.RESEARCH_TABLE_BE.get(), ResearchTableBlockEntityRenderer::new));
         modBus.addListener(RegisterMenuScreensEvent.class,
                 event -> event.register(LoreContent.RESEARCH_TABLE_MENU.get(), ResearchTableScreen::new));
         modBus.addListener(RegisterKeyMappingsEvent.class, event -> {

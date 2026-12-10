@@ -1,5 +1,10 @@
 package com.xxsx.earth.lore.research;
 
+import net.minecraft.core.Direction;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import com.xxsx.earth.lore.registry.LoreContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -67,5 +72,20 @@ public class ResearchTableBlock extends Block implements EntityBlock {
             return null;
         }
         return (tickLevel, pos, tickState, entity) -> ((ResearchTableBlockEntity) entity).serverTick((ServerLevel) tickLevel);
+    }
+
+    private static final VoxelShape DESK_SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 14.0D, 16.0D);
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return DESK_SHAPE;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return AbstractContainerMenu.getRedstoneSignalFromBlockEntity(level.getBlockEntity(pos));
     }
 }
