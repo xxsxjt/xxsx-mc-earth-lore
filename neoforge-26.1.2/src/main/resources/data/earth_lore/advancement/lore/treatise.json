@@ -23,5 +23,8 @@
       }
     }
   },
-  "parent": "earth_lore:lore/research_notes"
+  "parent": "earth_lore:lore/research_notes",
+  "rewards": {
+    "experience": 100
+  }
 }

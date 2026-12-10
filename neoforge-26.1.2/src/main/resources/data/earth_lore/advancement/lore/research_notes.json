@@ -23,5 +23,8 @@
       }
     }
   },
-  "parent": "earth_lore:lore/root"
+  "parent": "earth_lore:lore/root",
+  "rewards": {
+    "experience": 40
+  }
 }

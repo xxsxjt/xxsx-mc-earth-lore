@@ -23,5 +23,8 @@
       }
     }
   },
-  "parent": "earth_lore:lore/treatise"
+  "parent": "earth_lore:lore/treatise",
+  "rewards": {
+    "experience": 250
+  }
 }
