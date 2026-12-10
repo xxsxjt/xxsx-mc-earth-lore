@@ -252,5 +252,6 @@
   "advancement.earth_lore.treatise.title": "Academic Treatise",
   "advancement.earth_lore.treatise.desc": "Bind a complete Treatise of disciplinary mastery.",
   "advancement.earth_lore.omniscience_codex.title": "Codex of Omniscience",
-  "advancement.earth_lore.omniscience_codex.desc": "Obtain the Omniscience Codex uniting every discipline."
+  "advancement.earth_lore.omniscience_codex.desc": "Obtain the Omniscience Codex uniting every discipline.",
+  "tooltip.earth_lore.research_table_automation": "Supports directional Hoppers (top/sides inputs, bottom output) and live Redstone Comparator signal."
 }

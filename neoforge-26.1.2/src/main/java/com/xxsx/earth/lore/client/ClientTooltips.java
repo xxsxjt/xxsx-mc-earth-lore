@@ -31,6 +31,9 @@ final class ClientTooltips {
         LoreGraph graph = ClientKnowledge.graph();
         LoreText text = stack.get(LoreContent.LORE_TEXT.get());
         List<Component> extra = new ArrayList<>();
+        if (stack.is(LoreContent.RESEARCH_TABLE_ITEM.get())) {
+            extra.add(Component.translatable("tooltip.earth_lore.research_table_automation").withStyle(ChatFormatting.AQUA));
+        }
         if (text != null) {
             literature(graph, text, extra);
         }

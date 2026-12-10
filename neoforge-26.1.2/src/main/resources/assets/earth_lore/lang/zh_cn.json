@@ -252,5 +252,6 @@
   "advancement.earth_lore.treatise.title": "学科专著",
   "advancement.earth_lore.treatise.desc": "装订一部系统化的学科专著。",
   "advancement.earth_lore.omniscience_codex.title": "万象全知法典",
-  "advancement.earth_lore.omniscience_codex.desc": "获取贯通全学科体系的万象全知法典。"
+  "advancement.earth_lore.omniscience_codex.desc": "获取贯通全学科体系的万象全知法典。",
+  "tooltip.earth_lore.research_table_automation": "支持方向漏斗自动化（上/侧放入载体与材料、底部输出成果）及红石比较器信号。"
 }
