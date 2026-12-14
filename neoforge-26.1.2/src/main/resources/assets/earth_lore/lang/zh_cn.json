@@ -253,5 +253,10 @@
   "advancement.earth_lore.treatise.desc": "装订一部系统化的学科专著。",
   "advancement.earth_lore.omniscience_codex.title": "万象全知法典",
   "advancement.earth_lore.omniscience_codex.desc": "获取贯通全学科体系的万象全知法典。",
-  "tooltip.earth_lore.research_table_automation": "支持方向漏斗自动化（上/侧放入载体与材料、底部输出成果）及红石比较器信号。"
+  "tooltip.earth_lore.research_table_automation": "支持方向漏斗自动化（上/侧放入载体与材料、底部输出成果）及红石比较器信号。",
+  "hud.earth_lore.machine_fault.header": "%s — %s",
+  "hud.earth_lore.machine_fault.hint": "按 [%s] 打开知识树 · 空手潜行右键可认领机器归属",
+  "hud.earth_lore.machine_fault.banner": "机器已停机：%s",
+  "hud.earth_lore.machine_fault.banner_nodes": "%s · 需先研究：%s",
+  "hud.earth_lore.machine_fault.open_tree": "查看前置节点 ->"
 }

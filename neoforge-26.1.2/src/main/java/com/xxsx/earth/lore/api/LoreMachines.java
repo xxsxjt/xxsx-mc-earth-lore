@@ -52,6 +52,7 @@ public final class LoreMachines {
             return Optional.of(FailCodes.NOT_OWNER);
         }
         setOwner(be, player);
+        clearFault(be);
         return Optional.empty();
     }
 

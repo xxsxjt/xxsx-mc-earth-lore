@@ -53,14 +53,22 @@ public final class ClientLore {
         modBus.addListener(RegisterColorHandlersEvent.ItemTintSources.class,
                 event -> event.register(EarthLore.id("discipline"), DisciplineTint.MAP_CODEC));
         modBus.addListener(RegisterGuiLayersEvent.class,
-                event -> event.registerAbove(VanillaGuiLayers.HOTBAR, EarthLore.id("study"), StudyHud::render));
+                event -> {
+            event.registerAbove(VanillaGuiLayers.HOTBAR, EarthLore.id("study"), StudyHud::render);
+            event.registerAbove(VanillaGuiLayers.HOTBAR, EarthLore.id("machine_fault"), MachineFaultHud::renderWorldHud);
+        });
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> tick());
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, ClientTooltips::onTooltip);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, ClientKnowledgeInspect::onKeyPressed);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyReleased.Pre.class, ClientKnowledgeInspect::onKeyReleased);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, ClientKnowledgeInspect::onScreenRender);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Post.class, MachineFaultHud::onScreenRender);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, MachineFaultHud::onMousePressed);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Closing.class, ClientKnowledgeInspect::onScreenClosing);
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> ClientKnowledge.reset());
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> {
+            ClientKnowledge.reset();
+            MachineFaultHud.reset();
+        });
         LiteratureItem.clientCanStudy = ClientKnowledge::canStudy;
     }
 

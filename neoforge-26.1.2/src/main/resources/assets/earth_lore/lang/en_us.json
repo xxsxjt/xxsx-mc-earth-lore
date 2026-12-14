@@ -253,5 +253,10 @@
   "advancement.earth_lore.treatise.desc": "Bind a complete Treatise of disciplinary mastery.",
   "advancement.earth_lore.omniscience_codex.title": "Codex of Omniscience",
   "advancement.earth_lore.omniscience_codex.desc": "Obtain the Omniscience Codex uniting every discipline.",
-  "tooltip.earth_lore.research_table_automation": "Supports directional Hoppers (top/sides inputs, bottom output) and live Redstone Comparator signal."
+  "tooltip.earth_lore.research_table_automation": "Supports directional Hoppers (top/sides inputs, bottom output) and live Redstone Comparator signal.",
+  "hud.earth_lore.machine_fault.header": "%s — %s",
+  "hud.earth_lore.machine_fault.hint": "Press [%s] for Lore Tree · Sneak+Right-Click empty-handed to claim machine",
+  "hud.earth_lore.machine_fault.banner": "Machine Halted: %s",
+  "hud.earth_lore.machine_fault.banner_nodes": "%s · Need: %s",
+  "hud.earth_lore.machine_fault.open_tree": "Open Lore Tree ->"
 }
